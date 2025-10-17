@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Mini App</title>
+  <style>
+    body { font-family: Arial, Helvetica, sans-serif; display:flex; align-items:center; justify-content:center;
+           min-height:100vh; margin:0; background: #0f172a; color: #e6eef8; }
+    .card { width: 95%; max-width:420px; background: #0b1220; border-radius:12px; padding:18px;
+            box-shadow: 0 6px 20px rgba(2,6,23,0.6); text-align:center; }
+    h1 { margin:6px 0 14px; font-size:20px; }
+    .btn { display:block; width:100%; padding:12px; margin:8px 0; border-radius:8px; cursor:pointer;
+           border:none; font-size:16px; background: #111827; color:#e6eef8; }
+    .output { margin-top:12px; padding:12px; background: rgba(255,255,255,0.03); border-radius:8px; min-height:44px; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1 id="greet">Hello!</h1>
+
+    <button class="btn" id="btnA">Show text A</button>
+    <button class="btn" id="btnB">Show text B</button>
+    <button class="btn" id="btnC">Show text C</button>
+
+    <div class="output" id="out">Press a button to show text here.</div>
+  </div>
+
+  <!-- Telegram Web App helper -->
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <script>
+    // Initialize Telegram WebApp
+    const tg = window.Telegram?.WebApp;
+    if (tg && typeof tg.init === 'function') {
+      tg.init();
+      // try to read the user object from initDataUnsafe (works in many clients)
+      const user = (tg.initDataUnsafe && tg.initDataUnsafe.user) || null;
+      const firstName = user?.first_name || user?.username || 'there';
+      document.getElementById('greet').innerText = `Hello ${firstName}!`;
+      // Optional: set web app main button text
+      // tg.MainButton.setText("Close");
+    } else {
+      // Fallback if not opened inside Telegram WebApp
+      document.getElementById('greet').innerText = 'Hello — open this inside Telegram!';
+    }
+
+    // Button handlers
+    const out = document.getElementById('out');
+    document.getElementById('btnA').addEventListener('click', () => {
+      out.innerText = 'Text A: Welcome to the mini app — this is button A.';
+    });
+    document.getElementById('btnB').addEventListener('click', () => {
+      out.innerText = 'Text B: You clicked button B. Nice!';
+    });
+    document.getElementById('btnC').addEventListener('click', () => {
+      out.innerText = 'Text C: This is the third text shown by button C.';
+    });
+  </script>
+</body>
+</html>
